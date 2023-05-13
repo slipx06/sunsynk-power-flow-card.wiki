@@ -30,7 +30,7 @@
 | inverter_load_grid_169 | 169 | 1W | L1L2 Total power of grid side L1L2 | Total Grid Power |
 | grid_buy_day_76 | 76 | 0.1kWh | Day_GridBuy_Power Wh | Daily Energy Bought |
 | grid_sell_day_77 | 77 | 0.1kWh | Day_GridSell_Power Wh | Daily Energy Sold |
-| grid_external_power_172 | 172 | 1W |Grid external Total Power | |
+| grid_external_power_172 | 172 | 1W |Grid external Total Power | External CT L1 Power + External CT L2 Power |
 
 # Load
 | Card Attribute | Modbus Register| Unit |Sunsynk |Solarman|
