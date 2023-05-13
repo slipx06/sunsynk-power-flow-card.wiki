@@ -47,7 +47,7 @@
 |---|---|---|---|---|
 | use_timer_248 | 248 | 0/1 | Time of Use Selling enabled | |
 | priority_load_243 | 243 | 0/1 | Energy management model | |
-| inverter_grid_voltage_154 | 154 | 0.1V | L1-N Inverter output voltage L1-N | |
+| inverter_grid_voltage_154 | 154 | 0.1V | L1-N Inverter output voltage L1-N | Grid Voltage L1 |
 | inverter_load_freq_192 | 192 | 0.01Hz L | Load frequency | Load Frequency |
 | inverter_out_164 | 164 | 0.01A | L1 Inverter output current L1 | Current L1 |
 | inverter_out_175 | 175 | 1W | Inverter output Total power | Total Power |
