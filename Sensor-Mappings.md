@@ -23,6 +23,7 @@
 | battery_out_190 | 190 | 1W |Battery output  power | Battery Power | {{state_attr('sensor.sunsynk_battery', 'power')|float|round(0)}} |
 | battery_voltage_183 | 183 | 0.01V | Battery voltage  | Battery Voltage | {{state_attr('sensor.sunsynk_battery', 'voltage')|float}} |
 | battery_soc_184 | 184 | 1% | Battery capacity | Battery SOC | {{state_attr('sensor.sunsynk_battery', 'soc')|float|round(0)}} |
+| battery_current_191| 191 | 0.01A | Battery output current| | {{state_attr('sensor.sunsynk_battery', 'current')|float}} |
 
 # Grid
 | Card Attribute | Modbus Register| Unit |Sunsynk |Solarman| E-Linter (template sensor) |
