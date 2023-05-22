@@ -5,4 +5,13 @@ There are a couple of different ways to read data from the inverter. Some of the
 The sensor mappings table maps the required card attributes to the modbus register that provides the data and the unique sensor provided through some common integrations. These include:
 
 * Direct integration via ESPHome
-* [https://github.com/gdwaterworth/Home-Assistant---E-Linter-Logger---Sunsynk](https://github.com/gdwaterworth/Home-Assistant---E-Linter-Logger---Sunsynk)
+* [Home-Assistant---E-Linter-Logger---Sunsynk](https://github.com/gdwaterworth/Home-Assistant---E-Linter-Logger---Sunsynk)
+* Solarman
+* [Deye/Sunsynk Home Assistant Addon](https://kellerza.github.io/sunsynk/)
+
+
+### Resources
+
+https://youtu.be/jypNQa5tAIA - A walkthru for setting up and configuring a Power Card for your Dashboard in Home Assistant using Solarman
+https://kellerza.github.io/sunsynk/examples/lovelace#sunsynk-power-flow-card - Example card configuration
+
