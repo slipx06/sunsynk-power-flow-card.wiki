@@ -13,5 +13,6 @@ The sensor mappings table maps the required card attributes to the modbus regist
 ### Resources
 
 * https://youtu.be/jypNQa5tAIA - A walkthru for setting up and configuring a Power Card for your Dashboard in Home Assistant using Solarman
+* https://youtu.be/s6KGUJNPlDc - Card setup using the Sunsynk or E-Linter Dongle
 * https://kellerza.github.io/sunsynk/examples/lovelace#sunsynk-power-flow-card - Example card configuration
 
