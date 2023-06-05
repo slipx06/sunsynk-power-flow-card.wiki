@@ -316,7 +316,125 @@ template:
       - name: "Sunsynk Grid Online 194"
         state: >
           {{state_attr('sensor.sunsynk_grid', 'gridonline')|float|round(0)}}
+
+#####
+#####
+##### Sunsynk-Power-Flow-Card: Add-On v1.6
+##### Sensors
+#####
+#####
+
+  - sensor:
+      - name: "SS Prog1 Capacity"
+        state: >
+          {{ state_attr('sensor.sunsynk_settings', 'cap1') | float }}
+  - sensor:
+      - name: "SS Prog2 Capacity"
+        state: >
+          {{ state_attr('sensor.sunsynk_settings', 'cap2') | float }}
+  - sensor:
+      - name: "SS Prog3 Capacity"
+        state: >
+          {{ state_attr('sensor.sunsynk_settings', 'cap3') | float }}
+  - sensor:
+      - name: "SS Prog4 Capacity"
+        state: >
+          {{ state_attr('sensor.sunsynk_settings', 'cap4') | float }}
+  - sensor:
+      - name: "SS Prog5 Capacity"
+        state: >
+          {{ state_attr('sensor.sunsynk_settings', 'cap5') | float }}
+  - sensor:
+      - name: "SS Prog6 Capacity"
+        state: >
+          {{ state_attr('sensor.sunsynk_settings', 'cap6') | float }}
+
+
 ```
+Additional Template
+```yaml
+#####
+#####
+##### Sunsynk-Power-Flow-Card: Add-On v1.6
+##### Sensors Template
+#####
+#####
+
+      ss_prog1_time:
+        friendly_name: "SS Prog1 Time"
+        value_template: >
+          {% set sellTime1 = state_attr('sensor.sunsynk_settings', 'sellTime1') %}
+          {% if sellTime1 %}
+            {{ strptime(sellTime1, '%H:%M').strftime('%H:%M') }}
+          {% endif %}
+      ss_prog1_charge:
+        friendly_name: "SS Prog1 Charge"
+        value_template: >
+          {% set time1on = state_attr('sensor.sunsynk_settings', 'time1on') %}
+          {{ 0 if time1on == 'false' else 1 }}
+      ss_prog2_time:
+        friendly_name: "SS Prog2 Time"
+        value_template: >
+          {% set sellTime2 = state_attr('sensor.sunsynk_settings', 'sellTime2') %}
+          {% if sellTime2 %}
+            {{ strptime(sellTime2, '%H:%M').strftime('%H:%M') }}
+          {% endif %}
+      ss_prog2_charge:
+        friendly_name: "SS Prog2 Charge"
+        value_template: >
+          {% set time2on = state_attr('sensor.sunsynk_settings', 'time2on') %}
+          {{ 0 if time2on == 'false' else 1 }}
+      ss_prog3_time:
+        friendly_name: "SS Prog3 Time"
+        value_template: >
+          {% set sellTime3 = state_attr('sensor.sunsynk_settings', 'sellTime3') %}
+          {% if sellTime3 %}
+            {{ strptime(sellTime3, '%H:%M').strftime('%H:%M') }}
+          {% endif %}
+      ss_prog3_charge:
+        friendly_name: "SS Prog3 Charge"
+        value_template: >
+          {% set time3on = state_attr('sensor.sunsynk_settings', 'time3on') %}
+          {{ 0 if time3on == 'false' else 1 }}
+      ss_prog4_time:
+        friendly_name: "SS Prog4 Time"
+        value_template: >
+          {% set sellTime4 = state_attr('sensor.sunsynk_settings', 'sellTime4') %}
+          {% if sellTime4 %}
+            {{ strptime(sellTime4, '%H:%M').strftime('%H:%M') }}
+          {% endif %}
+      ss_prog4_charge:
+        friendly_name: "SS Prog4 Charge"
+        value_template: >
+          {% set time4on = state_attr('sensor.sunsynk_settings', 'time4on') %}
+          {{ 0 if time4on == 'false' else 1 }}
+      ss_prog5_time:
+        friendly_name: "SS Prog5 Time"
+        value_template: >
+          {% set sellTime5 = state_attr('sensor.sunsynk_settings', 'sellTime5') %}
+          {% if sellTime5 %}
+            {{ strptime(sellTime5, '%H:%M').strftime('%H:%M') }}
+          {% endif %}
+      ss_prog5_charge:
+        friendly_name: "SS Prog5 Charge"
+        value_template: >
+          {% set time5on = state_attr('sensor.sunsynk_settings', 'time5on') %}
+          {{ 0 if time5on == 'false' else 1 }}
+      ss_prog6_time:
+        friendly_name: "SS Prog6 Time"
+        value_template: >
+          {% set sellTime6 = state_attr('sensor.sunsynk_settings', 'sellTime6') %}
+          {% if sellTime6 %}
+            {{ strptime(sellTime6, '%H:%M').strftime('%H:%M') }}
+          {% endif %}
+      ss_prog6_charge:
+        friendly_name: "SS Prog6 Charge"
+        value_template: >
+          {% set time6on = state_attr('sensor.sunsynk_settings', 'time6on') %}
+          {{ 0 if time6on == 'false' else 1 }}
+```
+
+
 
 #### Configuration ####
 ```yaml
@@ -365,4 +483,23 @@ entities:
   pv1_power_186: sensor.sunsynk_pv1_186
   pv1_v_109: sensor.sunsynk_pv1_voltage_109
   pv1_i_110: sensor.sunsynk_pv1_current_110
+  prog1_time: sensor.ss_prog1_time
+  prog1_capacity: sensor.ss_prog1_capacity
+  prog1_charge: sensor.ss_prog1_charge
+  prog2_time: sensor.ss_prog2_time
+  prog2_capacity: sensor.ss_prog2_capacity
+  prog2_charge: sensor.ss_prog2_charge
+  prog3_time: sensor.ss_prog3_time
+  prog3_capacity: sensor.ss_prog3_capacity
+  prog3_charge: sensor.ss_prog3_charge
+  prog4_time: sensor.ss_prog4_time
+  prog4_capacity: sensor.ss_prog4_capacity
+  prog4_charge: sensor.ss_prog4_charge
+  prog5_time: sensor.ss_prog5_time
+  prog5_capacity: sensor.ss_prog5_capacity
+  prog5_charge: sensor.ss_prog5_charge
+  prog6_time: sensor.ss_prog6_time
+  prog6_capacity: sensor.ss_prog6_capacity
+  prog6_charge: sensor.ss_prog6_charge
+
 ```
