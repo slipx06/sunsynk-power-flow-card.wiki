@@ -146,7 +146,7 @@ grid_status_194
 
 #### Template Sensors ####
 ```yaml
-
+##Paste this under the template section in your configuration.yaml. If you already have a template section defined you can omit the line below
 template:
 
   ####These templates are needed for the Sunsynk Power Flow Card https://github.com/slipx06/sunsynk-power-flow-card
