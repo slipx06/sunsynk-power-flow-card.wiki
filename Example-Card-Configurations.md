@@ -146,6 +146,9 @@ grid_status_194
 
 #### Template Sensors ####
 ```yaml
+
+template:
+
   ####These templates are needed for the Sunsynk Power Flow Card https://github.com/slipx06/sunsynk-power-flow-card
   ####Solar Sensors
   ####solarday_108: sensor.sunsynk_daily_pv_108
