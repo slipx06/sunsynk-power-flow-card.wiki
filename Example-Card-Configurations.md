@@ -166,34 +166,41 @@ template:
   ####pv4_i_116: none
 
   - sensor:
-      - name: "Sunsynk Daily PV 108"
+      - name: "SS Daily PV 108"
+        state_class: total_increasing
         state: >
           {{state_attr('sensor.sunsynk_input', 'etoday')|float(0)|round(1)}}
         unit_of_measurement: kWh
-      - name: "Sunsynk PV1 186"
+        unique_id: "sensor.sunsynk_daily_epv"
+        device_class: energy
+      - name: "SS PV1 186"
         state: >
           {{state_attr('sensor.sunsynk_input', 'pv1')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "Sunsynk PV2 187"
+      - name: "SS PV2 187"
         state: >
           {{state_attr('sensor.sunsynk_input', 'pv2')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "Sunsynk PV1 Voltage 109"
+      - name: "SS PV1 Voltage 109"
         state: >
           {{state_attr('sensor.sunsynk_input', 'pvIV_0_vpv')|float(0)|round(1)}}
         unit_of_measurement: V
-      - name: "Sunsynk PV1 Current 110"
+      - name: "SS PV1 Current 110"
         state: >
           {{state_attr('sensor.sunsynk_input', 'pvIV_0_ipv')|float(0)|round(1)}}
         unit_of_measurement: A
-      - name: "Sunsynk PV2 Voltage 111"
+      - name: "SS PV2 Voltage 111"
         state: >
           {{state_attr('sensor.sunsynk_input', 'pvIV_1_vpv')|float(0)|round(1)}}
         unit_of_measurement: V
-      - name: "Sunsynk PV2 Current 112"
+      - name: "SS PV2 Current 112"
         state: >
-          {{state_attr('sensor.sunsynk_input', 'pvIV_2_ipv')|float(0)|round(1)}}
+          {{state_attr('sensor.sunsynk_input', 'pvIV_1_ipv')|float(0)|round(1)}}
         unit_of_measurement: A
+      - name: "SS PV"
+        state: >
+            {{state_attr('sensor.sunsynk_input', 'pv')|float(0)|round(1)}}
+        unit_of_measurement: W
 
   ####Battery Sensors
   ####batchargeday_70: sensor.sunsynk_battery_daily_charge_70
@@ -205,27 +212,33 @@ template:
   ####battery_temp: sensor.sunsynk_battery_temperature
 
   - sensor:
-      - name: "Sunsynk Battery Daily Charge 70"
+      - name: "SS Battery Daily Charge 70"
+        state_class: total_increasing
         state: >
           {{state_attr('sensor.sunsynk_battery', 'etodayChg')|float(0)|round(1)}}
         unit_of_measurement: kWh
-      - name: "Sunsynk Battery Daily Discharge 71"
+        unique_id: "sensor.sunsynk_daily_ebatcharge"
+        device_class: energy
+      - name: "SS Battery Daily Discharge 71"
+        state_class: total_increasing
         state: >
           {{state_attr('sensor.sunsynk_battery', 'etodayDischg')|float(0)|round(1)}}
         unit_of_measurement: kWh
-      - name: "Sunsynk Battery Voltage 183"
+        unique_id: "sensor.sunsynk_daily_ebatdischarge"
+        device_class: energy
+      - name: "SS Battery Voltage 183"
         state: >
           {{state_attr('sensor.sunsynk_battery', 'voltage')|float(0)}}
         unit_of_measurement: V
-      - name: "Sunsynk Battery Soc 184"
+      - name: "SS Battery Soc 184"
         state: >
           {{state_attr('sensor.sunsynk_battery', 'soc')|float(0)|round(0)}}
         unit_of_measurement: "%"
-      - name: "Sunsynk Battery Power 190"
+      - name: "SS Battery Power 190"
         state: >
           {{state_attr('sensor.sunsynk_battery', 'power')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "Sunsynk Battery Current 191"
+      - name: "SS Battery Current 191"
         state: >
           {{state_attr('sensor.sunsynk_battery', 'current')|float(0)}}
         unit_of_measurement: A
@@ -237,22 +250,29 @@ template:
   ####inverter_load_grid_169: sensor.sunsynk_grid_power_169
 
   - sensor:
-      - name: "Sunsynk Grid Power 169"
+      - name: "SS Grid Power 169"
         state: >
           {{state_attr('sensor.sunsynk_grid', 'power')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "Sunsynk Grid Power 172"
+      - name: "SS Grid Power 172"
         state: >
           {{state_attr('sensor.sunsynk_grid', 'limiterTotalPower')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "Sunsynk Daily Grid Buy 76"
+      - name: "SS Daily Grid Buy 76"
+        state_class: total_increasing
         state: >
           {{state_attr('sensor.sunsynk_grid', 'etodayFrom')|float(0)|round(1)}}
         unit_of_measurement: kWh
-      - name: "Sunsynk Daily Grid Sell 77"
+        unique_id: "sensor.sunsynk_daily_egridbuy"
+        device_class: energy
+      - name: "SS Daily Grid Sell 77"
+        state_class: total_increasing
         state: >
           {{state_attr('sensor.sunsynk_grid', 'etodayTo')|float(0)|round(1)}}
         unit_of_measurement: kWh
+        unique_id: "sensor.sunsynk_daily_egridsell"
+        device_class: energy
+
 
   ####Load Sensors
   ####loadday_84: sensor.sunsynk_daily_load_84
@@ -260,15 +280,18 @@ template:
   ####aux_power_166: sensor.sunsynk_output_aux_power_166
 
   - sensor:
-      - name: "Sunsynk Daily Load 84"
+      - name: "SS Daily Load 84"
+        state_class: total_increasing
         state: >
           {{state_attr('sensor.sunsynk_load', 'dailyUsed')|float(0)|round(1)}}
         unit_of_measurement: kWh
-      - name: "Sunsynk Load Power Ess"
+        unique_id: "sensor.sunsynk_daily_eload"
+        device_class: energy
+      - name: "SS Load Power Ess"
         state: >
           {{state_attr('sensor.sunsynk_load', 'totalpower')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "Sunsynk Output Aux Power 166"
+      - name: "SS Output Aux Power 166"
         state: >
           {{state_attr('sensor.sunsynk_output', 'poweraux')|float(0)|round(0)}}
         unit_of_measurement: W
@@ -284,40 +307,40 @@ template:
   ####inverter_status_59: sensor.sunsynk_inverter_status_59
 
   - sensor:
-      - name: "Current Use Timer 248"
+      - name: "SS Current Use Timer 248"
         state: >
           {% if (state_attr('sensor.sunsynk_settings', 'peakAndVallery') |float ) == 1 %}
             on
           {% else %}
             off
           {% endif %}
-      - name: "Energy Mode 243"
+      - name: "SS Energy Mode 243"
         state: >
           {% if (state_attr('sensor.sunsynk_settings', 'energyMode') | float) == 1 %}
             on
           {% else %}
             off
           {% endif %}
-      - name: "Sunsynk Output Voltage 154"
+      - name: "SS Output Voltage 154"
         state: >
           {{state_attr('sensor.sunsynk_output', 'vip_0_volt')|float(0)|round(1)}}
         unit_of_measurement: V
-      - name: "Sunsynk Output current 164"
+      - name: "SS Output current 164"
         state: >
           {{state_attr('sensor.sunsynk_output', 'vip_0_current')|float(0)|round(1)}}
         unit_of_measurement: A
-      - name: "Sunsynk Output Frequency 192"
+      - name: "SS Output Frequency 192"
         state: >
           {{state_attr('sensor.sunsynk_output', 'fac')|float(0)|round(1)}}
         unit_of_measurement: Hz
-      - name: "Sunsynk Output Total Power 175"
+      - name: "SS Output Total Power 175"
         state: >
           {{state_attr('sensor.sunsynk_output', 'totalpower')|float(0)|round(0)}}
         unit_of_measurement: W
-      - name: "SunSynk Inverter Status 59"
+      - name: "SS Inverter Status 59"
         state: >
           {{ state_attr("sensor.sunsynk_invertor_list", "infos_0_gatewayVO_status") }}
-      - name: "Sunsynk Grid Online 194"
+      - name: "SS Grid Online 194"
         state: >
           {{state_attr('sensor.sunsynk_grid', 'gridonline')|float|round(0)}}
 
@@ -354,7 +377,7 @@ template:
       - name: "SS Prog1 Charge"
         state: >
           {% set time1on = state_attr('sensor.sunsynk_settings', 'time1on') %}
-          {{ 0 if time1on == 'false' else 1 }}
+          {{ 0 if time1on == false else 1 }}
       - name: "SS Prog2 Capacity"
         state: >
           {{ state_attr('sensor.sunsynk_settings', 'cap2') | float }}
@@ -367,7 +390,7 @@ template:
       - name: "SS Prog2 Charge"
         state: >
           {% set time2on = state_attr('sensor.sunsynk_settings', 'time2on') %}
-          {{ 0 if time2on == 'false' else 1 }}
+          {{ 0 if time2on == false else 1 }}
       - name: "SS Prog3 Capacity"
         state: >
           {{ state_attr('sensor.sunsynk_settings', 'cap3') | float }}
@@ -380,7 +403,7 @@ template:
       - name: "SS Prog3 Charge"
         state: >
           {% set time3on = state_attr('sensor.sunsynk_settings', 'time3on') %}
-          {{ 0 if time3on == 'false' else 1 }}
+          {{ 0 if time3on == false else 1 }}
       - name: "SS Prog4 Capacity"
         state: >
           {{ state_attr('sensor.sunsynk_settings', 'cap4') | float }}
@@ -393,7 +416,7 @@ template:
       - name: "SS Prog4 Charge"
         state: >
           {% set time4on = state_attr('sensor.sunsynk_settings', 'time4on') %}
-          {{ 0 if time4on == 'false' else 1 }}
+          {{ 0 if time4on == false else 1 }}
       - name: "SS Prog5 Capacity"
         state: >
           {{ state_attr('sensor.sunsynk_settings', 'cap5') | float }}
@@ -406,7 +429,7 @@ template:
       - name: "SS Prog5 Charge"
         state: >
           {% set time5on = state_attr('sensor.sunsynk_settings', 'time5on') %}
-          {{ 0 if time5on == 'false' else 1 }}
+          {{ 0 if time5on == false else 1 }}
       - name: "SS Prog6 Capacity"
         state: >
           {{ state_attr('sensor.sunsynk_settings', 'cap6') | float }}
@@ -419,7 +442,7 @@ template:
       - name: "SS Prog6 Charge"
         state: >
           {% set time6on = state_attr('sensor.sunsynk_settings', 'time6on') %}
-          {{ 0 if time6on == 'false' else 1 }}
+          {{ 0 if time6on == false else 1 }}
 
   #####Temperature Sensors
   #####battery_temp: sensor.ss_battery_temperature
@@ -437,10 +460,11 @@ template:
         state: >
           {{ state_attr('sensor.sunsynk_temp_data', 'actemp') | float(0) }}
         unit_of_measurement: ℃
-      - name: "Sunsynk Battery Temperature"
+      - name: "SS Battery Temperature"
         state: >
           {{state_attr('sensor.sunsynk_battery', 'temp')|float(0)}}
         unit_of_measurement: ℃
+
 ```
 
 #### Configuration ####
@@ -515,4 +539,60 @@ entities:
   inverter_ac_temp: sensor.ss_actemp
   inverter_dc_temp: sensor.ss_dctemp
 
+```
+## Luxpower Tek Inverter ##
+
+#### Configuration ####
+```yaml
+type: custom:sunsynk-power-flow-card
+cardstyle: lite
+show_solar: 'yes'
+battery:
+  energy: 6400
+  shutdown_soc: 10
+  show_daily: 'yes'
+  invert_power: 'yes'
+solar:
+  show_daily: 'yes'
+  mppts: two
+  pv1_name: Back
+  pv2_name: Front
+load:
+  show_daily: 'yes'
+grid:
+  show_daily_buy: 'yes'
+  show_daily_sell: 'yes'
+  show_nonessential: 'no'
+  invert_grid: 'yes'
+entities:
+  day_pv_energy_108: sensor.lux_solar_output_daily
+  inverter_voltage_154: sensor.lux_grid_voltage_live
+  load_frequency_192: sensor.lux_grid_frequency_live
+  inverter_current_164: none
+  inverter_power_175: sensor.lux_battery_flow_live
+  grid_connected_status_194: binary_sensor.binary_on_grid
+  inverter_status_59: none
+  day_battery_charge_70: sensor.lux_battery_charge_daily
+  day_battery_discharge_71: sensor.lux_battery_discharge_daily
+  battery_voltage_183: sensor.lux_battery_voltage_live
+  battery_soc_184: sensor.lux_battery
+  battery_power_190: sensor.lux_battery_flow_live
+  battery_current_191: none
+  grid_power_169: sensor.grid_power
+  day_grid_import_76: sensor.lux_power_from_grid_daily
+  day_grid_export_77: sensor.lux_power_to_grid_daily
+  grid_ct_power_172: sensor.lux_grid_flow_live
+  day_load_energy_84: sensor.lux_power_from_inverter_to_home_daily
+  essential_power: sensor.lux_home_consumption_live
+  nonessential_power: none
+  aux_power_166: none
+  pv1_power_186: sensor.lux_solar_output_array_1_live
+  pv2_power_187: sensor.lux_solar_output_array_2_live
+  pv1_voltage_109: none
+  pv1_current_110: none
+  pv2_voltage_111: none
+  pv2_current_112: none
+  inverter_ac_temp: sensor.lux_radiator_1_temperature_live
+  inverter_dc_temp: sensor.lux_radiator_2_temperature_live
+  remaining_solar: sensor.solcast_forecast_remaining_today
 ```
